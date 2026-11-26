@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EKPLORASI — permainan gacha edukasi mengenal kondisi gigi dan tanda yang mungkin berkaitan dengan karies bersama kampanye KENYUM.">
+<title>EKPLORASI | KENYUM</title>
+<style>
+:root{--blue:#075b78;--blue2:#087f9b;--teal:#20b9ad;--green:#287b50;--mint:#e2f8ed;--yellow:#ffd45c;--cream:#fffdf2;--ink:#173d3b;--muted:#55736e;--white:#fff;--shadow:0 14px 36px #064b5518}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;line-height:1.6}
+.topline{height:7px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green),var(--yellow))}
+header{position:sticky;top:0;z-index:10;background:#fffdf2ed;backdrop-filter:blur(10px);border-bottom:1px solid #dceee4}
+nav{max-width:1120px;margin:auto;padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-weight:1000;font-size:1.4rem;letter-spacing:2px;color:var(--blue)}.logo span{color:var(--teal)}
+nav a{text-decoration:none;color:var(--blue);font-weight:800;font-size:.9rem}
+.links{display:flex;gap:20px;align-items:center}
+.pillbtn,.btn{border:0;border-radius:999px;background:var(--yellow);color:#35503c;padding:11px 18px;font-weight:950;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #e4b93e}
+.hero{background:linear-gradient(125deg,#064d68,#07899d 58%,#25b9a8);color:white;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff35;border-radius:50%;right:-130px;top:-210px}
+.hero-inner{max-width:1120px;margin:auto;padding:62px 22px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
+.kicker{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:950;color:var(--green)}
+.hero .kicker{color:var(--yellow)}
+h1{font-size:clamp(3.3rem,8vw,6rem);line-height:.95;letter-spacing:-3px;margin:16px 0;color:white}
+h1 span{color:var(--yellow)}
+.hero h2{font-size:1.3rem;color:#e3fff3;margin:0 0 12px}
+.hero p{max-width:600px;color:#e1f8f2}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn.light{background:white;color:var(--blue);box-shadow:0 5px 0 #b8e9dc}
+.mascot{background:#ffffffec;color:var(--blue);border:8px solid #d8f4e7;border-radius:46% 54% 48% 52%;min-height:300px;display:grid;place-items:center;box-shadow:0 22px 50px #003f4b55;transform:rotate(2deg);position:relative}
+.mascot .animals{font-size:clamp(5rem,12vw,8rem);line-height:1.2;text-align:center;filter:drop-shadow(0 8px 5px #335b4430)}
+.mascot .tooth{font-size:4rem;text-align:center}
+.mascot small{display:block;text-align:center;font-weight:900;color:var(--green);margin-top:6px}
+.float{position:absolute;background:var(--yellow);color:#36523e;border-radius:14px;padding:8px 13px;font-weight:950;box-shadow:var(--shadow)}
+.float.one{left:-15px;bottom:25px}.float.two{right:-13px;top:20px;background:white}
+.stripe{height:12px;background:repeating-linear-gradient(135deg,var(--yellow) 0 10px,var(--teal) 10px 20px,var(--green) 20px 30px,var(--blue) 30px 40px)}
+section{padding:68px 22px}.wrap{max-width:1120px;margin:auto}
+h2.title{font-size:clamp(2rem,4vw,3rem);line-height:1.08;color:var(--blue);margin:8px 0 13px;letter-spacing:-1px}
+.lead{max-width:760px;color:var(--muted)}
+.introgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px}
+.info{background:white;border:1px solid #dfefe5;border-radius:22px;padding:23px;box-shadow:var(--shadow)}
+.info h3{color:var(--green);margin:0 0 7px}.info p{margin:0;color:var(--muted)}
+.symptoms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+.symptom{background:var(--mint);border:1px solid #cbe9d9;border-radius:18px;padding:18px}
+.symptom .icon{font-size:2rem}.symptom h3{margin:5px 0;color:var(--blue);font-size:1.03rem}.symptom p{margin:0;font-size:.9rem;color:var(--muted)}
+.game{background:linear-gradient(135deg,#e8f8ef,#e2f7f7)}
+.gamegrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:25px;align-items:start;margin-top:25px}
+.gacha{background:var(--blue);color:white;border-radius:25px;padding:25px;text-align:center;box-shadow:var(--shadow);position:sticky;top:90px}
+.gacha .wheel{width:190px;height:190px;border-radius:50%;margin:15px auto;background:conic-gradient(var(--yellow) 0 25%,var(--teal) 25% 50%,#a6d96b 50% 75%,#fff 75%);border:10px solid white;display:grid;place-items:center;box-shadow:0 8px 0 #043d52;transition:transform 1s cubic-bezier(.12,.7,.18,1)}
+.wheel span{background:white;border-radius:50%;width:85px;height:85px;display:grid;place-items:center;font-size:2.5rem}
+.gacha button{font:inherit}.spin{background:var(--yellow);border:0;border-radius:99px;padding:13px 23px;color:#31503e;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 #d9ae35}
+.gacha p{font-size:.9rem;color:#d7f5ec}
+.question{background:white;border:1px solid #d7ece0;border-radius:24px;padding:23px;box-shadow:var(--shadow);min-height:420px}
+.question-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:#fff2bd;color:#755a0c;border-radius:99px;padding:5px 11px;font-size:.75rem;font-weight:950}
+.case-art{background:linear-gradient(135deg,#e9f7e9,#e1f5f6);border-radius:18px;min-height:175px;display:grid;place-items:center;margin:16px 0;padding:14px}
+.case-art svg{width:min(100%,340px);height:165px}
+.question h3{color:var(--blue);margin:7px 0}
+.question p{color:var(--muted);margin:4px 0 15px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:1px solid #c9e2d5;background:#f7fffa;border-radius:13px;padding:12px;font:inherit;font-weight:850;color:var(--blue);cursor:pointer}
+.choice:hover{background:#e3f8ef;border-color:var(--teal)}
+.choice:disabled{cursor:default;opacity:.85}
+.feedback{margin-top:15px;border-radius:14px;padding:13px;background:#eff9ed;color:#315d42;min-height:50px;font-weight:750}
+.next{margin-top:14px;background:var(--teal);color:white;border:0;border-radius:99px;padding:11px 18px;font-weight:900;cursor:pointer}
+.disclaimer{background:#fff3c8;border:1px solid #f2d77a;border-radius:18px;padding:19px;margin-top:20px;color:#594b21}
+.disclaimer strong{color:#72530a}
+.kenyum{background:var(--blue);color:white}.kenyum h2.title{color:white}.kenyum .lead{color:#d9f3e9}
+.ksteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.kstep{background:#ffffff12;border:1px solid #ffffff30;border-radius:17px;padding:17px}.kstep b{display:block;color:var(--yellow);font-size:1.05rem}.kstep span{font-size:.86rem;color:#e0f6ef}
+footer{background:#043d52;color:#d9f4e9;padding:30px 22px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot b{color:var(--yellow);letter-spacing:2px}.foot small{max-width:570px;color:#b9d8d1}
+@media(max-width:800px){.hero-inner,.gamegrid,.introgrid{grid-template-columns:1fr}.mascot{max-width:420px;width:90%;margin:5px auto 15px;min-height:250px}.gacha{position:static}.symptoms{grid-template-columns:1fr 1fr}.ksteps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.links a:nth-child(2){display:none}.links{gap:12px}.links a{font-size:.78rem}.pillbtn{padding:8px 11px;font-size:.78rem}.hero-inner{padding:45px 19px 55px}section{padding:54px 18px}.symptoms,.ksteps{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.question{padding:17px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><nav>
+  <a class="logo" href="#home">EK<span>PLORASI</span></a>
+  <div class="links"><a href="#belajar">Kenali Karies</a><a href="#gacha">Gacha Gigi</a><a href="#kenyum">KENYUM</a></div>
+  <a class="pillbtn" href="#gacha">Mulai bermain ↗</a>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+  <div>
+    <div class="kicker">Misi detektif gigi · Kampanye KENYUM</div>
+    <h1>EK<span>PLORASI</span></h1>
+    <h2>Amati giginya, kenali tandanya, jangan asal menebak!</h2>
+    <p>Jadilah detektif gigi bersama KENYUM. Putar gacha, dapatkan kartu kasus secara acak, lalu pelajari apakah gambaran tersebut bisa berkaitan dengan karies atau kondisi lain.</p>
+    <div class="hero-actions"><a class="btn" href="#gacha">🎲 Coba Gacha</a><a class="btn light" href="#belajar">Pelajari dulu</a></div>
+  </div>
+  <div class="mascot" aria-label="Maskot kucing dan tikus detektif gigi">
+    <div><div class="animals">🐱 🔎 🐭</div><div class="tooth">🦷</div><small>Tim Detektif KENYUM</small></div>
+    <span class="float one">Miau! Ayo amati</span><span class="float two">Cek fakta ✨</span>
+  </div>
+</div></section>
+<div class="stripe"></div>
+
+<section id="belajar"><div class="wrap">
+  <div class="kicker">Kenali sebelum bermain</div>
+  <h2 class="title">Apa itu karies gigi?</h2>
+  <p class="lead">Karies adalah kerusakan jaringan keras gigi yang terjadi ketika asam dari aktivitas bakteri di plak menyebabkan mineral gigi larut. Prosesnya dapat berkembang dari perubahan awal pada enamel hingga terbentuk lubang.</p>
+  <div class="introgrid">
+    <article class="info"><h3>🦷 Tanda yang mungkin terlihat</h3><p>Bercak putih kapur, perubahan warna cokelat atau kehitaman, permukaan yang tampak rusak, atau lubang pada gigi. Tanda-tanda ini perlu dinilai oleh tenaga kesehatan gigi.</p></article>
+    <article class="info"><h3>💬 Gejala yang mungkin dirasakan</h3><p>Sebagian orang tidak merasakan gejala pada tahap awal. Karies yang lebih lanjut dapat disertai ngilu, nyeri, atau rasa tidak nyaman saat makan dan minum.</p></article>
+  </div>
+  <div class="symptoms">
+    <article class="symptom"><div class="icon">⚪</div><h3>Bercak putih</h3><p>Dapat menjadi tanda awal kehilangan mineral enamel, tetapi tidak selalu berarti karies aktif.</p></article>
+    <article class="symptom"><div class="icon">🟤</div><h3>Perubahan warna</h3><p>Noda cokelat atau gelap bisa memiliki berbagai penyebab. Warna saja tidak cukup untuk memastikan karies.</p></article>
+    <article class="symptom"><div class="icon">⚡</div><h3>Ngilu atau nyeri</h3><p>Dapat berkaitan dengan karies, tetapi juga bisa disebabkan masalah gigi lainnya.</p></article>
+  </div>
+</div></section>
+
+<section class="game" id="gacha"><div class="wrap">
+  <div class="kicker">Permainan edukasi acak</div>
+  <h2 class="title">Gacha Gigi: Tebak & Pelajari!</h2>
+  <p class="lead">Tekan tombol spin untuk mendapatkan satu kartu kasus secara acak. Amati ilustrasinya, baca situasinya, lalu pilih jawaban. Ilustrasi di bawah merupakan gambar skematis untuk belajar, bukan foto klinis atau alat diagnosis.</p>
+  <div class="gamegrid">
+    <aside class="gacha">
+      <div style="font-size:.76rem;font-weight:950;letter-spacing:2px;color:var(--yellow)">MESIN GACHA KENYUM</div>
+      <div class="wheel" id="wheel"><span>🦷</span></div>
+      <button class="spin" id="spinBtn">✨ SPIN SEKARANG</button>
+      <p>Putar untuk membuka satu tantangan baru!</p>
+      <div style="font-size:2.5rem">🐱 🐭</div>
+      <small>Si Kucing & Si Tikus siap membantu.</small>
+    </aside>
+    <div class="question" aria-live="polite">
+      <div class="question-top"><span class="tag" id="caseTag">KARTU KASUS #01</span><span style="font-size:.8rem;color:#68877c;font-weight:800">Pilih jawabanmu</span></div>
+      <div class="case-art" id="caseArt">
+        <svg viewBox="0 0 340 165" role="img" aria-label="Ilustrasi gigi sehat sederhana">
+          <ellipse cx="170" cy="145" rx="85" ry="10" fill="#c4e8d6"/>
+          <path d="M104 35 Q82 9 103 8 Q135 2 153 22 Q170 34 187 22 Q210 2 238 9 Q258 15 238 54 Q225 79 217 128 Q207 154 193 128 L178 91 Q170 80 161 96 L145 132 Q132 154 122 128 Q116 92 104 60Z" fill="#fff" stroke="#79bda6" stroke-width="5"/>
+          <path d="M125 38 Q145 28 159 39" fill="none" stroke="#e6f7ee" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="170" cy="65" r="4" fill="#ffd45c"/>
+        </svg>
+      </div>
+      <h3 id="caseTitle">Siap menjadi detektif gigi?</h3>
+      <p id="caseText">Tekan tombol SPIN untuk mendapatkan pertanyaan acak. Baca petunjuknya dengan teliti sebelum memilih.</p>
+      <div class="choices">
+        <button class="choice" data-answer="karies" disabled>🦷 Mungkin berkaitan dengan karies</button>
+        <button class="choice" data-answer="bukan" disabled>🌿 Belum tentu karies / kondisi lain</button>
+      </div>
+      <div class="feedback" id="feedback">Petunjuk: permainan ini untuk menambah wawasan, bukan menentukan diagnosis.</div>
+      <button class="next" id="nextBtn" hidden>Ambil kartu berikutnya ↻</button>
+    </div>
+  </div>
+  <div class="disclaimer"><strong>⚠️ Disclaimer penting:</strong> Permainan ini hanya untuk edukasi dan tidak dapat digunakan untuk mendiagnosis karies atau kondisi gigi lainnya. Tampilan bercak, warna, atau gejala dapat memiliki penyebab berbeda. Diagnosis memerlukan pemeriksaan langsung oleh dokter gigi/tenaga kesehatan gigi yang berwenang. Jika mengalami nyeri, ngilu menetap, bengkak, atau keluhan lain, mintalah bantuan orang tua/wali dan periksakan diri ke dokter gigi. Jangan menunda pemeriksaan hanya karena hasil permainan.</div>
+</div></section>
+
+<section class="kenyum" id="kenyum"><div class="wrap">
+  <div class="kicker" style="color:var(--yellow)">Kampanye kesehatan gigi remaja</div>
+  <h2 class="title">KENYUM: Karies Lenyap dengan SENYUM</h2>
+  <p class="lead">KENYUM mengajak remaja mengenali kondisi gigi, memahami faktor risiko karies, dan membangun kebiasaan menjaga kesehatan gigi dengan cara yang menyenangkan serta dekat dengan budaya lokal.</p>
+  <div class="ksteps">
+    <div class="kstep"><b>Kenali</b><span>Perhatikan perubahan pada gigi dan pahami informasi yang benar.</span></div>
+    <div class="kstep"><b>Pahami</b><span>Pelajari peran plak, gula, dan kebiasaan sehari-hari.</span></div>
+    <div class="kstep"><b>Rawat</b><span>Sikat gigi dua kali sehari dengan pasta gigi berfluorida.</span></div>
+    <div class="kstep"><b>Periksa</b><span>Kunjungi dokter gigi secara berkala untuk pemeriksaan.</span></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="foot"><div><b>EKPLORASI × KENYUM</b><div>Amati, pelajari, rawat senyummu! 🐱🐭</div></div><small>Konten edukasi umum. Kasus dan ilustrasi bersifat fiktif dan disederhanakan. Website ini tidak menggantikan pemeriksaan, saran, atau diagnosis dokter gigi.</small></div></footer>
+
+<script>
+const cases = [
+ {tag:"KARTU: BERCak PUTIH",title:"Ada bercak putih seperti kapur",text:"Pada permukaan gigi terlihat area putih kusam. Tidak ada keluhan nyeri. Perubahan seperti ini dapat berkaitan dengan kehilangan mineral enamel, tetapi perlu pemeriksaan untuk memastikannya.",kind:"white",answer:"karies",explain:"Bercak putih kapur dapat menjadi tanda awal lesi karies (demineralisasi). Namun, tidak semua bercak putih adalah karies. Dokter gigi perlu menilai lokasi, tekstur, dan riwayatnya."},
+ {tag:"KARTU: NODA GELAP",title:"Terlihat garis cokelat pada alur geraham",text:"Ada garis gelap di lekukan permukaan kunyah gigi. Orang tersebut tidak merasa sakit. Apakah warna gelap saja sudah cukup untuk memastikan karies?",kind:"brown",answer:"bukan",explain:"Belum tentu. Garis gelap dapat berupa noda atau kondisi lain, dan karies juga bisa tampak berbeda. Warna saja tidak cukup untuk memastikan diagnosis; perlu pemeriksaan dokter gigi."},
+ {tag:"KARTU: LUBANG",title:"Tampak cekungan atau lubang pada gigi",text:"Pada permukaan gigi tampak bagian yang kehilangan struktur dan menyerupai lubang. Kondisi ini patut diperiksa oleh dokter gigi.",kind:"hole",answer:"karies",explain:"Lubang dapat menjadi tanda karies yang sudah menyebabkan kerusakan struktur gigi. Pemeriksaan profesional diperlukan untuk memastikan penyebab dan menentukan perawatan."},
+ {tag:"KARTU: GIGI SENSITIF",title:"Ngilu saat minum dingin",text:"Seseorang merasakan ngilu singkat ketika minum air dingin. Tidak terlihat lubang dari pengamatan biasa. Apakah ini pasti karies?",kind:"cold",answer:"bukan",explain:"Tidak pasti. Ngilu dapat disebabkan karies, gigi sensitif, gusi turun, retakan, atau penyebab lain. Pemeriksaan dokter gigi diperlukan untuk mencari penyebabnya."},
+ {tag:"KARTU: GIGI SEHAT",title:"Permukaan tampak utuh dan tidak ada keluhan",text:"Gigi tampak utuh dalam ilustrasi sederhana. Tidak terlihat perubahan warna atau lubang. Apakah pengamatan sekilas memastikan gigi bebas karies?",kind:"healthy",answer:"bukan",explain:"Tidak. Karies awal atau area yang sulit dilihat mungkin tidak tampak dalam pengamatan sederhana. Pemeriksaan langsung oleh dokter gigi tetap cara yang tepat untuk menilai kesehatan gigi."},
+ {tag:"KARTU: NYERI",title:"Gigi terasa sakit saat mengunyah",text:"Seseorang mengeluh sakit ketika mengunyah pada salah satu gigi. Apakah gejala ini bisa menjadi tanda masalah yang perlu diperiksa?",kind:"pain",answer:"karies",explain:"Nyeri saat mengunyah dapat terjadi pada karies yang lebih lanjut, tetapi juga bisa disebabkan masalah lain. Jangan mendiagnosis sendiri; periksakan ke dokter gigi."}
+];
+let current=null,answered=false,turn=0;
+const $=id=>document.getElementById(id);
+function art(kind){
+ const base=`<svg viewBox="0 0 340 165" role="img" aria-label="Ilustrasi skematis permukaan gigi"><ellipse cx="170" cy="146" rx="88" ry="10" fill="#c4e8d6"/><path d="M103 35 Q82 9 103 8 Q135 2 153 22 Q170 34 187 22 Q210 2 238 9 Q258 15 238 54 Q225 79 217 128 Q207 154 193 128 L178 91 Q170 80 161 96 L145 132 Q132 154 122 128 Q116 92 104 60Z" fill="#fff" stroke="#79bda6" stroke-width="5"/>`;
+ let extra="";
+ if(kind==="white")extra='<ellipse cx="133" cy="48" rx="18" ry="10" fill="#d9e6c9" stroke="#b5cfac" stroke-width="2"/>';
+ if(kind==="brown")extra='<path d="M145 29 Q160 38 171 29 Q181 23 190 31" fill="none" stroke="#9c653b" stroke-width="7" stroke-linecap="round"/>';
+ if(kind=== "hole")extra='<ellipse cx="174" cy="39" rx="15" ry="10" fill="#77503c" stroke="#b98a63" stroke-width="3"/>';
+ if(kind=== "cold")extra='<path d="M260 20 L260 52 M246 36 L274 36 M250 26 L270 46 M270 26 L250 46" stroke="#20a9c1" stroke-width="4" stroke-linecap="round"/>';
+ if(kind==="pain")extra='<path d="M260 15 L251 34 L266 34 L254 57" fill="none" stroke="#e6a52a" stroke-width="6" stroke-linejoin="round"/>';
+ if(kind==="healthy")extra='<path d="M130 39 Q148 28 160 39" fill="none" stroke="#e4f7ee" stroke-width="8" stroke-linecap="round"/><circle cx="195" cy="49" r="4" fill="#ffd45c"/>';
+ return base+extra+'</svg>';
+}
+function loadCase(){
+ current=cases[Math.floor(Math.random()*cases.length)];answered=false;turn++;
+ $("caseTag").textContent=current.tag;$("caseTitle").textContent=current.title;$("caseText").textContent=current.text;
+ $("caseArt").innerHTML=art(current.kind);$("feedback").textContent="Pilih jawabanmu. Ingat, ini latihan mengenali informasi, bukan diagnosis.";
+ $("feedback").style.background="#eff9ed";$("feedback").style.color="#315d42";
+ document.querySelectorAll(".choice").forEach(b=>{b.disabled=false;b.style.borderColor="#c9e2d5";b.style.background="#f7fffa"});
+ $("nextBtn").hidden=true;
+}
+$("spinBtn").addEventListener("click",()=>{
+ const wheel=$("wheel");wheel.style.transform=`rotate(${turn*720+Math.floor(Math.random()*360+720)}deg)`;
+ $("spinBtn").disabled=true;$("spinBtn").textContent="🎲 Mengacak kartu...";
+ setTimeout(()=>{loadCase();$("spinBtn").disabled=false;$("spinBtn").textContent="✨ SPIN LAGI"},850);
+});
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+ if(!current||answered)return;answered=true;
+ const correct=btn.dataset.answer===current.answer;
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+ $("feedback").textContent=(correct?"✨ Pilihanmu tepat! ":"💡 Yuk pelajari! ")+current.explain;
+ $("feedback").style.background=correct?"#e5f7e9":"#fff3ce";
+ $("feedback").style.color=correct?"#286044":"#705515";
+ $("nextBtn").hidden=false;
+}));
+$("nextBtn").addEventListener("click",()=>{
+ $("caseTag").textContent="KARTU BERIKUTNYA";$("caseTitle").textContent="Siap untuk tantangan baru?";
+ $("caseText").textContent="Putar kembali mesin gacha untuk mendapatkan kasus acak lainnya.";
+ $("caseArt").innerHTML='<div style="font-size:5rem">🐱 🔎 🐭</div>';
+ $("feedback").textContent="Kartu sebelumnya selesai. Tekan SPIN LAGI untuk mengacak tantangan."; $("nextBtn").hidden=true;
+ current=null;answered=false;document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+});
+</script>
+</body>
+</html>
